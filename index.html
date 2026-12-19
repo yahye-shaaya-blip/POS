@@ -19,7 +19,7 @@
       --success: #10b981;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -305,23 +305,43 @@
 
     .receipt-paper {
       background: #ffffff;
-      color: #111827;
+      color: #000000;
       width: 100%;
       max-width: 380px;
       border-radius: 10px;
       padding: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      font-family: 'Courier New', Courier, monospace;
+      font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace;
+      font-weight: 700;
+      -webkit-font-smoothing: none;
     }
 
     .receipt-paper h3 {
       margin: 0 0 4px 0;
       text-align: center;
       letter-spacing: 1px;
+      font-weight: 900;
+      color: #000000;
+    }
+
+    .receipt-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #000000;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .receipt-footer {
+      text-align: center;
+      font-size: 13px;
+      color: #000000;
+      font-weight: 900;
+      margin-top: 6px;
     }
 
     .receipt-line {
-      border-top: 1px dashed #9ca3af;
+      border-top: 1.5px dashed #000000;
       margin: 10px 0;
     }
 
@@ -330,47 +350,90 @@
       justify-content: space-between;
       font-size: 13px;
       margin: 4px 0;
+      color: #000000;
     }
 
-@media print {
-  @page {
-    size: 80mm auto;
-    margin: 0;
-  }
+    .receipt-row.total-emphasis,
+    .receipt-row.total-emphasis span,
+    .receipt-row.total-emphasis strong {
+      font-weight: 900;
+      color: #000000;
+    }
 
-  body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 80mm !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
+    /* 80mm Thermal Printer (SY-POS803) */
+    @media print {
+      @page {
+        size: 80mm auto;
+        margin: 0;
+      }
 
-  /* Qarso dhammaan qaybaha kale ee POS-ka marka la daabacayo */
-  body * {
-    visibility: hidden;
-  }
+      html, body {
+        width: 80mm !important;
+        min-width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+      }
 
-  /* Muuji rasiidka oo keliya */
-  .receipt,
-  .receipt * {
-    visibility: visible;
-  }
+      body > *:not(.modal-backdrop) {
+        display: none !important;
+      }
 
-  .receipt {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 76mm !important;
-    max-width: 76mm !important;
-    margin: 0 auto !important;
-    padding: 2mm !important;
-    box-shadow: none !important;
-    border: none !important;
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-  }
-}
+      .modal-backdrop {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 80mm !important;
+      }
+
+      .receipt-paper {
+        position: static !important;
+        width: 76mm !important;
+        max-width: 76mm !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        line-height: 1.4 !important;
+        -webkit-font-smoothing: none;
+      }
+
+      .receipt-paper h3,
+      .receipt-subtitle,
+      .receipt-footer,
+      .receipt-row.total-emphasis,
+      .receipt-row.total-emphasis span,
+      .receipt-row.total-emphasis strong {
+        font-weight: 900 !important;
+        color: #000000 !important;
+      }
+
+      .receipt-subtitle,
+      .receipt-footer {
+        font-size: 14px !important;
+      }
+
+      .receipt-line {
+        border-top: 1.5px dashed #000000 !important;
+      }
+
+      .receipt-paper button,
+      .no-print {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -378,7 +441,7 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div>
-      <h1 class="brand-title">✦ LUXURY RETAIL POS</h1>
+      <h1 class="brand-title">✦ SHAAYA STORE POS </h1>
       <div class="brand-sub">Maamulka Iibka, Bakhaarka, Faa'iidada, Deymaha & Rasiidyada</div>
     </div>
     <div class="backup-controls">
@@ -546,14 +609,14 @@
   <!-- MODAL-KA RASIIDKA -->
   <div id="receiptModal" class="modal-backdrop" onclick="if(event.target===this) closeReceipt()">
     <div class="receipt-paper">
-      <h3>LUXURY RETAIL STORE</h3>
-      <div style="text-align: center; font-size: 12px; color: #4b5563;">Rasiidka Rasmiga ah ee Iibka</div>
+      <h3>SHAAYA STORE</h3>
+      <div class="receipt-subtitle">Rasiidka Rasmiga ah ee Iibka</div>
       <div class="receipt-line"></div>
       <div id="receiptContent"></div>
       <div class="receipt-line"></div>
-      <div style="text-align: center; font-size: 12px;">Mahadsanid, soo dhawow mar kale!</div>
+      <div class="receipt-footer">Mahadsanid, soo dhawow mar kale!</div>
       <div class="row no-print" style="margin-top: 16px; justify-content: center;">
-        <button class="btn-gold" onclick="window.print()">🖨 Daabac Rasiidka</button>
+        <button class="btn-gold" onclick="printReceipt()">🖨 Daabac Rasiidka</button>
         <button class="btn-dark" onclick="closeReceipt()">Xir</button>
       </div>
     </div>
@@ -573,10 +636,23 @@
       ],
       cart: [],
       salesHistory: [],
+      lastReceiptSeq: 0,
       totalSales: 0,
       totalProfit: 0,
       totalCollected: 0
     };
+
+    function getNextReceiptId() {
+      const fromHistory = (state.salesHistory || []).reduce((maxNum, rec) => {
+        const match = String(rec.id || '').match(/(\d+)$/);
+        const num = match ? parseInt(match[1], 10) : 0;
+        return Math.max(maxNum, num);
+      }, 0);
+
+      const nextSeq = Math.max(state.lastReceiptSeq || 0, fromHistory) + 1;
+      state.lastReceiptSeq = nextSeq;
+      return 'REC-' + String(nextSeq).padStart(6, '0');
+    }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -756,7 +832,7 @@
       }
 
       const receiptRecord = {
-        id: 'REC-' + Math.floor(100000 + Math.random() * 900000),
+        id: getNextReceiptId(),
         date: new Date().toLocaleString(),
         customerName,
         payMethod,
@@ -800,9 +876,9 @@
         <div class="receipt-line"></div>
         ${itemsHtml}
         <div class="receipt-line"></div>
-        <div class="receipt-row"><strong>WADARTA:</strong><strong>$${rec.total.toFixed(2)}</strong></div>
-        <div class="receipt-row"><span>La Bixiyey:</span><span>$${rec.paid.toFixed(2)}</span></div>
-        <div class="receipt-row"><span>Hadhaaga Deynta:</span><span>$${rec.balanceDue.toFixed(2)}</span></div>
+        <div class="receipt-row total-emphasis"><strong>WADARTA:</strong><strong>$${rec.total.toFixed(2)}</strong></div>
+        <div class="receipt-row total-emphasis"><span>La Bixiyey:</span><strong>$${rec.paid.toFixed(2)}</strong></div>
+        <div class="receipt-row total-emphasis"><span>Hadhaaga Deynta:</span><strong>$${rec.balanceDue.toFixed(2)}</strong></div>
       `;
 
       document.getElementById('receiptModal').style.display = 'flex';
@@ -810,6 +886,14 @@
 
     function closeReceipt() {
       document.getElementById('receiptModal').style.display = 'none';
+    }
+
+    function printReceipt() {
+      const modal = document.getElementById('receiptModal');
+      const prevDisplay = modal.style.display;
+      modal.style.display = 'block';
+      window.print();
+      modal.style.display = prevDisplay || 'flex';
     }
 
     function exportBackup() {
